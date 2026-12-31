@@ -109,10 +109,11 @@
 .skills-details{min-width:0}
 .skills-logo-list{display:flex;flex-wrap:wrap;gap:22px;align-items:start;margin:0;padding:0;list-style:none}
 .skills-logo-list li{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:58px;color:#c8d0d1;font-size:11px;text-align:center}
-.skills-logo-list img{display:block;width:38px;height:38px;object-fit:contain;filter:grayscale(1) brightness(1.35);transition:filter .2s}
-.skills-logo-list img.skills-n8n-logo{filter:brightness(0) invert(.86)}
+.skills-logo-list img{display:block;width:38px;height:38px;object-fit:contain;filter:grayscale(.25) brightness(1.08);transition:filter .2s}
+.skills-logo-list img.skills-n8n-logo{filter:invert(54%) sepia(76%) saturate(2901%) hue-rotate(320deg) brightness(105%)}
+.skills-logo-list img.skills-aws-logo{padding:3px;border-radius:4px;background:#f0f2f4;filter:none}
 .skills-logo-list li:hover img{filter:grayscale(0)}
-.skills-logo-list li:hover img.skills-n8n-logo{filter:brightness(0) invert(.86)}
+.skills-logo-list li:hover img.skills-n8n-logo{filter:invert(54%) sepia(76%) saturate(2901%) hue-rotate(320deg) brightness(105%)}
 .skills-list-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin-top:65px}
 .skills-list-grid .skills-group-heading{font-size:15px;margin-bottom:22px}
 .skills-checklist{display:grid;gap:10px;margin:0;padding:0;list-style:none;color:#c8d0d1;font-size:15px}
