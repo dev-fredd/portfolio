@@ -122,3 +122,30 @@
 @media(max-width:900px){.skills .skills-layout{grid-template-columns:minmax(260px,1fr) minmax(0,1.4fr);gap:40px}.skills .skill-circles{grid-template-columns:repeat(3,78px);gap:10px}.skills .skill-circles li{width:78px;height:78px}.skills .skill-circles img{width:27px;height:27px}.skills-logo-list{gap:18px}.skills-list-grid{gap:24px}}
 @media(max-width:768px){.skills .skills-layout{grid-template-columns:1fr;gap:58px}.skills .skill-circles{grid-template-columns:repeat(3,96px);gap:12px}.skills .skill-circles li{width:96px;height:96px}.skills .skill-circles img{width:31px;height:31px}.skills-list-grid{margin-top:50px}}
 @media(max-width:480px){.skills .skill-circles{grid-template-columns:repeat(3,78px);gap:10px}.skills .skill-circles li{width:78px;height:78px}.skills .skill-circles img{width:27px;height:27px}.skills-list-grid{grid-template-columns:1fr;gap:36px}.skills-logo-list{gap:18px 14px}.skills-logo-list li{min-width:54px}.skills-footnote{margin-top:36px}}
+
+/* Pie con iconos de los canales de contacto confirmados. */
+.footer{padding:38px 20px 42px}
+.footer .footer-brand{margin-bottom:16px}
+.footer .footer-social{display:flex;justify-content:center;gap:16px}
+.footer-social a{display:grid;place-items:center;width:44px;height:44px;color:#fff;border-radius:3px;transition:transform .2s,color .2s}
+.footer-social svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.footer-social a:hover,.footer-social a:focus-visible{color:#b8e4ff;transform:translateY(-3px)}
+.footer small{margin-top:18px}
+@media(max-width:480px){.hero-role{max-width:320px;margin-left:auto;margin-right:auto}}
+
+/* Formulario de contacto: líneas discretas y etiquetas siempre visibles. */
+.contact-form{width:min(100%,500px);margin:48px auto 0;text-align:left}
+.contact-field{margin-bottom:26px}
+.contact-field label{display:block;margin-bottom:7px;color:#f2f2f2;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.contact-field input,.contact-field textarea{display:block;width:100%;padding:10px 0 12px;border:0;border-bottom:2px solid #84939a;border-radius:0;background:transparent;color:#fff;font:inherit;line-height:1.5;transition:border-color .2s}
+.contact-field textarea{min-height:110px;resize:vertical}
+.contact-field input:focus,.contact-field textarea:focus{outline:none;border-color:#81caff}
+.contact-field:focus-within label{color:#a6dcff}
+.contact-field input:focus-visible,.contact-field textarea:focus-visible{outline:2px solid #a6dcff;outline-offset:5px}
+.contact-form .contact-privacy{margin:0;color:#d4e1e5;font-size:13px;line-height:1.6}
+.contact-submit{display:flex;min-height:48px;margin:32px auto 0;background:transparent;cursor:pointer}
+.contact-submit:disabled{cursor:wait;opacity:.65}
+.contact-form .contact-status{min-height:1.6em;margin:18px 0 0;text-align:center;color:#eaf7fb;font-size:14px;line-height:1.6}
+.contact-status[data-state="error"]{color:#ffd1c7}
+.contact-status[data-state="success"]{color:#c9f9df}
+.contact-form+.contact-details{margin-top:40px}

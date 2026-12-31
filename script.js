@@ -179,3 +179,39 @@ window.addEventListener('resize', () => {
   carouselResizeTimer = setTimeout(configureWebCarousel, 150);
 });
 configureWebCarousel();
+
+const contactForm = document.querySelector('.contact-form');
+const contactStatus = contactForm.querySelector('.contact-status');
+const contactSubmit = contactForm.querySelector('.contact-submit');
+
+contactForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  contactSubmit.disabled = true;
+  contactForm.setAttribute('aria-busy', 'true');
+  contactStatus.dataset.state = 'sending';
+  contactStatus.textContent = 'Enviando mensaje…';
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: 'POST',
+      body: new FormData(contactForm),
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok) {
+      contactStatus.dataset.state = 'error';
+      contactStatus.textContent = response.status === 429
+        ? 'Se alcanzó el límite de envíos. Inténtalo más tarde o escríbeme directamente por correo.'
+        : 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme directamente por correo.';
+      return;
+    }
+    contactForm.reset();
+    contactStatus.dataset.state = 'success';
+    contactStatus.textContent = 'Mensaje enviado. Gracias por escribirme; te responderé pronto.';
+  } catch {
+    contactStatus.dataset.state = 'error';
+    contactStatus.textContent = 'No se pudo enviar el mensaje. Revisa tu conexión o escríbeme directamente por correo.';
+  } finally {
+    contactSubmit.disabled = false;
+    contactForm.removeAttribute('aria-busy');
+  }
+});
